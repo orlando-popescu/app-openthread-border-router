@@ -4,12 +4,14 @@
 # Send OTBR discovery information to Home Assistant
 # ==============================================================================
 declare config
+thread_if="$(bashio::config thread_interface)"
+mapfile -t rest_api < /tmp/otbr-agent-rest-api
 
 config=$(bashio::var.json \
     host "$(bashio::app.hostname)" \
-    port "^8081" \
-    device "$(bashio::config 'device')" \
-    firmware "$(ot-ctl rcp version | head -n 1)" \
+    port "^${rest_api[1]}" \
+    device "$(bashio::config 'device' || bashio::config 'network_device')" \
+    firmware "$(ot-ctl -I "${thread_if}" rcp version | head -n 1)" \
 )
 
 # Send discovery info

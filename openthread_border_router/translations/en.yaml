@@ -21,6 +21,12 @@ configuration:
       <host:port> when connecting to a device via sockets (takes precedence
       over above configuration). Not recommended! See documentation for more
       information.
+  thread_interface:
+    name: Thread interface
+    description: Linux WPAN interface for this instance, normally wpan1.
+  disable_border_routing:
+    name: Disable border routing
+    description: Disable the secondary instance border routing manager.
   otbr_log_level:
     name: OpenThread Border Router agent log level
     description: >-
@@ -40,5 +46,5 @@ configuration:
       Enable beta mode to run a newer, experimental version of OpenThread
       Border Router.
 network:
-  8080/tcp: OpenThread Web port
-  8081/tcp: OpenThread REST API port
+  8080/tcp: Secondary OTBR Web UI port
+  8081/tcp: Secondary OTBR REST API port

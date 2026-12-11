@@ -215,7 +215,7 @@ ENV \
     S6_STAGE2_HOOK=/etc/s6-overlay/scripts/enable-check.sh
 
 LABEL \
-    org.opencontainers.image.title="Home Assistant App: OpenThread Border Router" \
-    org.opencontainers.image.description="OpenThread Border Router app" \
-    org.opencontainers.image.source="https://github.com/home-assistant/app-openthread-border-router" \
+    org.opencontainers.image.title="Home Assistant App: OpenThread Border Router (Secondary)" \
+    org.opencontainers.image.description="Secondary OpenThread Border Router instance" \
+    org.opencontainers.image.source="https://github.com/orlando-popescu/app-openthread-border-router" \
     org.opencontainers.image.licenses="Apache License 2.0"

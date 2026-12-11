@@ -1,8 +1,0 @@
-#!/bin/bash
-set -e
-
-thread_if="$(cat /tmp/otbr-thread-interface)"
-test -S "/run/openthread-${thread_if}.sock"
-
-mapfile -t < /tmp/otbr-agent-rest-api
-nc -z "${MAPFILE[@]}"
