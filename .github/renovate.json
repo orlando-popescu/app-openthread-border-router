@@ -71,7 +71,7 @@
         "/^openthread_border_router_secondary/Dockerfile$/"
       ],
       "matchStrings": [
-        "ARG OTBR_UPSTREAM_VERSION=(?<currentValue>\\\\S+)"
+        "ARG OTBR_UPSTREAM_VERSION=(?<currentValue>\\S+)"
       ],
       "depNameTemplate": "ghcr.io/home-assistant/app-openthread-border-router",
       "datasourceTemplate": "docker"
