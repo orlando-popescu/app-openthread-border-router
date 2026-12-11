@@ -1,4 +1,4 @@
-#!/command/with-contenv bash
+#!/bin/bash
 set -e
 
 thread_if="$(cat /tmp/otbr-thread-interface)"
