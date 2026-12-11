@@ -2,7 +2,9 @@
 version: dev
 slug: openthread_border_router_secondary
 name: OpenThread Border Router (Secondary)
-description: Secondary OpenThread Border Router instance for an additional Thread radio
+description: >-
+  Secondary OpenThread Border Router instance for an additional
+  Thread radio
 url: https://github.com/orlando-popescu/app-openthread-border-router
 arch:
   - aarch64
