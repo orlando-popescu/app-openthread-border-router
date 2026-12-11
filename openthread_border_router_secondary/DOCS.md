@@ -8,16 +8,16 @@ OpenThread Border Router app. It uses a separate Thread interface (default
 
 For the SONOFF MP10 connected over TCP:
 
-| Setting | Value |
-| --- | --- |
-| Device | Leave unset when using `network_device` |
-| Network device | MP10 hostname or IP and TCP port, e.g. `192.168.8.x:6638` |
-| Baud rate | `460800` |
-| Hardware flow control | Disabled |
-| Thread interface | `wpan1` |
-| Disable border routing | Enabled |
-| Firewall | Disabled initially |
-| NAT64 | Disabled |
+| Setting                   | Value                                             |
+| ------------------------- | ------------------------------------------------- |
+| Device                    | Leave unset when using `network_device`           |
+| Network device            | MP10 hostname or IP and TCP port, e.g. `192.168.8.x:6638` |
+| Baud rate                 | `460800`                                          |
+| Hardware flow control     | Disabled                                          |
+| Thread interface          | `wpan1`                                           |
+| Disable border routing    | Enabled                                           |
+| Firewall                  | Disabled initially                                |
+| NAT64                     | Disabled                                          |
 
 The network device value is a bare `host:port` because this app's socat service
 adds the TCP transport prefix itself.
