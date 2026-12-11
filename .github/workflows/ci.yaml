@@ -8,8 +8,11 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
   security-events: write
 
 jobs:
   ci:
     uses: home-assistant/workflows/.github/workflows/app-ci.yaml@f8d490cb29e4cd0baa2f7fde1f9d0c59774cc0db # v0.2.0
+    with:
+      path: openthread_border_router_secondary
