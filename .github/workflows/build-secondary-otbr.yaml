@@ -6,9 +6,8 @@ on:
   push:
     branches:
       - secondary-otbr
-      - main
     paths:
-      - "openthread_border_router_secondary/**"
+      - "openthread_border_router/**"
       - ".github/workflows/build-secondary-otbr.yaml"
   workflow_dispatch:
 
@@ -39,7 +38,7 @@ jobs:
       - name: Build and publish ARM64 image
         uses: docker/build-push-action@v6
         with:
-          context: ./openthread_border_router_secondary
+          context: ./openthread_border_router
           platforms: linux/arm64
           push: true
           tags: >
