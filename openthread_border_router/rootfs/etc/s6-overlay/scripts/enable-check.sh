@@ -46,8 +46,7 @@ fi
 # Disable OTBR Web if necessary ports are not exposed
 # ==============================================================================
 
-if bashio::var.has_value "$(bashio::app.port 8080)" \
-     && bashio::var.has_value "$(bashio::app.port 8081)"; then
+if bashio::var.has_value "$(bashio::app.port 8080)"; then
     bashio::log.info "Web UI and REST API port are exposed, starting otbr-web."
 else
     rm /etc/s6-overlay/user-bundles.d/user/contents.d/otbr-web

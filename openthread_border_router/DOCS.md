@@ -1,49 +1,27 @@
-# Home Assistant App: OpenThread Border Router
+# Home Assistant App: OpenThread Border Router (Secondary)
 
 ## Installation
 
 Follow these steps to get the app (formerly known as add-on) installed on your system:
 
-1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
-2. Find the **OpenThread Border Router** app and select it.
+1. In Home Assistant, add `https://github.com/orlando-popescu/app-openthread-border-router`
+   as an app repository.
+2. Find **OpenThread Border Router (Secondary)** and select it.
 3. Select the **Install** button.
 
 ## How to use
 
-You will need a 802.15.4 capable radio supported by OpenThread flashed with OpenThread
-RCP firmware:
+This app is a second OTBR instance intended to run alongside the official app.
+It uses `wpan1`, REST API port `8082`, and Web UI port `8090` by default.
+Keep the official OTBR on `wpan0` unchanged.
 
-- Home Assistant Yellow
-- Home Assistant SkyConnect/Connect ZBT-1
-- Home Assistant Connect ZBT-2
+For a SONOFF MP10 connected over TCP, set **Network device** to its bare
+`host:port` (for example, `192.168.8.20:6638`). Leave **Device** unset, keep
+hardware flow control disabled, and leave border routing, firewall, and NAT64
+disabled initially.
 
-These devices are all capable to run OpenThread and will be flashed with the correct
-firmware by Home Assistant Core.
-
-If you are using Home Assistant Yellow, choose `/dev/ttyAMA1` as device.
-
-### Alternative radios
-
-The website [openthread.io maintains a list of supported platforms][openthread-platforms]
-lists other Thread capable radios. A well documented Radio for development is the
-Nordic Semiconductor [nRF52840 Dongle][nordic-nrf52840-dongle]. The Dongle needs
-a recent version of the OpenThread RCP firmware.
-[This article][nordic-nrf52840-dongle-install] outlines the steps to install the
-RCP firmware for the nRF52840 Dongle.
-
-Once the firmware is loaded follow the following steps:
-
-1. Select the correct `device` in the app configuration tab and press `Save`.
-2. Start the app.
-
-### OpenThread Border Router
-
-This app makes your Home Assistant installation an OpenThread Border Router
-(OTBR). The border router can be used to comission Matter devices which connect
-through Thread. Home Assistant Core will automatically detect this app and
-create a new integration named "Open Thread Border Router". With Home Assistant
-Core 2023.3 and newer the OTBR will get configured automatically. The Thread
-integration allows to inspect the network configuration.
+The TCP RCP link is timing-sensitive. A disconnection can leave stale routes
+until they expire, so do not use this instance to form a new Thread network.
 
 ### Web interface (advanced)
 
@@ -51,10 +29,8 @@ There is also a web interface provided by the OTBR. However, the web
 interface has caveats (e.g. forming a network does not generate an off-mesh
 routable IPv6 prefix which causes changing IPv6 addressing on first app
 restart). It is still possible to enable the web interface for debugging
-purpose. Make sure to expose both the Web UI port and REST API port (the
-latter needs to be on port 8081) on the host interface. To do so, click on
-"Show disabled ports" and enter a port (e.g. 8080) in the OpenThread Web UI
-and 8081 in the OpenThread REST API port field).
+purpose. This secondary app exposes Web UI port `8090` and REST API port
+`8082` by default.
 
 ## Configuration
 
@@ -62,13 +38,15 @@ App configuration:
 
 | Configuration      | Description                                                                       |
 | ------------------ | --------------------------------------------------------------------------------- |
-| device (mandatory) | Serial port where the OpenThread RCP Radio is attached                            |
+| device             | Optional serial port; leave unset for a network RCP                               |
 | baudrate           | Serial port baudrate (depends on firmware)                                        |
 | flow_control       | If hardware flow control should be enabled (depends on firmware)                  |
 | otbr_log_level     | Set the log level of the OpenThread BorderRouter Agent                            |
 | firewall           | Enable OpenThread Border Router firewall to block unnecessary traffic             |
 | nat64              | Enable NAT64 to allow Thread devices accessing IPv4 addresses                     |
 | network_device     | IP address and port to connect to a network-based RCP (see below)                 |
+| thread_interface   | Linux WPAN interface, normally `wpan1`                                            |
+| disable_border_routing | Disable the secondary border-routing manager                                   |
 | beta               | Enable beta mode to run a newer, experimental version of OpenThread Border Router |
 
 > [!WARNING]
@@ -86,7 +64,8 @@ App configuration:
 > recommended.
 
 > [!NOTE]
-> When using a network device, you still need to set a dummy serial port device, e.g. `/dev/ttyS3`.
+> Network RCPs do not require a dummy serial device. The app uses a managed
+> TCP-to-PTY bridge for the configured `network_device`.
 
 ## Support
 

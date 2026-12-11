@@ -42,7 +42,7 @@
       "matchStrings": ["ARG AIOSPINEL_VERSION=(?<currentValue>\\S+)"],
       "depNameTemplate": "aiospinel",
       "datasourceTemplate": "pypi"
-    }
+    },
   ],
   "packageRules": [
     {
