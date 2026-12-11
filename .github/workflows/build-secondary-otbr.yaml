@@ -1,3 +1,5 @@
+---
+# yamllint disable rule:comments rule:line-length rule:truthy
 name: Build secondary OTBR image
 
 on:
@@ -40,4 +42,5 @@ jobs:
           context: ./openthread_border_router_secondary
           platforms: linux/arm64
           push: true
-          tags: ghcr.io/orlando-popescu/app-openthread-border-router-secondary:dev
+          tags: >
+            ghcr.io/orlando-popescu/app-openthread-border-router-secondary:dev
