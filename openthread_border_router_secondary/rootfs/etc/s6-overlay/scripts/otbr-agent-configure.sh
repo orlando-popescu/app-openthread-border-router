@@ -44,7 +44,7 @@ if bashio::config.true 'nat64'; then
     otctl dns server upstream enable
 fi
 
-mdns_localhostname="$(hostname)-otbr"
+mdns_localhostname="$(hostname)-otbr-secondary"
 bashio::log.info "Setting OpenThread mDNS local hostname to ${mdns_localhostname}."
 otctl mdns localhostname "${mdns_localhostname}"
 otctl mdns enable
