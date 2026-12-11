@@ -25,8 +25,9 @@ function otctl() {
 
 # Wait for this instance's socket before sending any CLI commands.
 socket="/run/openthread-${thread_if}.sock"
-for attempt in $(seq 1 60); do
-    [ -S "${socket}" ] && break
+attempt=0
+while [ ! -S "${socket}" ] && [ "${attempt}" -lt 60 ]; do
+    attempt=$((attempt + 1))
     sleep 1
 done
 [ -S "${socket}" ] || bashio::exit.nok "OpenThread socket not ready: ${socket}"
